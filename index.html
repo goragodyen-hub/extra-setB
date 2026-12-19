@@ -6,6 +6,14 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Eng Set B">
+  <meta name="theme-color" content="#D6E2DB">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <title>Extra English III (Set B) — Study Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -541,7 +549,9 @@
     <nav class="sidebar">
       <div>
         <div class="logo">
-          <div class="logo-avatar">📘</div>
+          <div class="logo-avatar" style="padding: 3px; overflow: hidden;">
+            <img src="./icons/icon-192.png" alt="Eng Set B Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 13px;">
+          </div>
           <div>
             <span class="logo-greeting">EN22201 • Set B</span>
             <h2>Extra English</h2>
@@ -730,6 +740,13 @@
       const cleanUrl = window.location.href.split('?')[0].split('#')[0];
       window.location.replace(`${cleanUrl}?v=${Date.now()}`);
     });
+
+    // Register PWA Service Worker (Network-First)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
