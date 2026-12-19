@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Extra English III (Set B) — Study Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -263,6 +266,34 @@
     .header-subtitle {
       font-size: 13.5px;
       color: var(--text-light);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(145deg, #F6A07B, var(--primary-color));
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--clay-shadow-btn);
+      transition: transform 0.2s;
+    }
+
+    .refresh-btn:hover {
+      transform: translateY(-2px);
     }
 
     .theme-btn {
@@ -537,7 +568,10 @@
           <h1>Extra English III — Set B</h1>
           <p class="header-subtitle">ชุดฝึกทักษะภาษาอังกฤษเพิ่มเติม (EN22201) • แยกโฟลเดอร์อิสระ</p>
         </div>
-        <button type="button" class="theme-btn" id="themeToggle">🌙 โหมดมืด</button>
+        <div class="header-actions">
+          <button type="button" class="refresh-btn" id="btnForceRefresh" title="โหลดเนื้อหาเวอร์ชันล่าสุด (สำหรับ Add to Home Screen)">🔄 อัปเดต</button>
+          <button type="button" class="theme-btn" id="themeToggle">🌙 โหมดมืด</button>
+        </div>
       </header>
 
       <section class="kpi-grid">
@@ -670,6 +704,31 @@
           sec.classList.toggle('is-hidden', !match);
         });
       });
+    });
+
+    // Force Refresh & Cache-Busting (รองรับ iPad/iPhone Add to Home Screen)
+    const sessionVer = Date.now();
+    document.querySelectorAll('a.study-card').forEach((card) => {
+      const baseHref = card.getAttribute('href').split('?')[0];
+      card.setAttribute('href', `${baseHref}?v=${sessionVer}`);
+    });
+
+    const refreshBtn = document.getElementById('btnForceRefresh');
+    refreshBtn.addEventListener('click', async () => {
+      refreshBtn.textContent = '⏳ กำลังอัปเดต...';
+      refreshBtn.disabled = true;
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.unregister()));
+        }
+      } catch (_) {}
+      const cleanUrl = window.location.href.split('?')[0].split('#')[0];
+      window.location.replace(`${cleanUrl}?v=${Date.now()}`);
     });
   </script>
 </body>
