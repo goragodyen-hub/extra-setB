@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติวเข้ม Past Simple vs. Past Continuous (ฉบับสมบูรณ์ ม.2)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           Ink-Inventory Theme — Warm Pastel 3D Claymorphism
+           ========================================================================== */
+        :root {
+            --bg-body: #FAF3E8;
+            --bg-header: rgba(214, 226, 219, 0.94);
+            --bg-card: #FFF9F0;
+            --bg-sub: #F7EFE2;
+            --bg-input: #FFFDF8;
+            --text-main: #2B2724;
+            --text-secondary: #4D453F;
+            --text-muted: #7A726B;
+            --border-color: #E8DEC8;
+            --border-subtle: rgba(232, 222, 200, 0.75);
+
+            --cyan: #E0754B;
+            --cyan-bg: #FCDAD1;
+            --cyan-border: #EE8A62;
+
+            --amber: #C48A23;
+            --amber-bg: #FDECC8;
+            --amber-border: #F5C26B;
+
+            --emerald: #5C8B78;
+            --emerald-bg: #D9EDE2;
+            --emerald-border: #6F9E8B;
+
+            --rose: #D65A53;
+            --rose-bg: #FCDAD1;
+            --rose-border: #E06C65;
+
+            --shadow-card: 0 12px 28px rgba(43, 39, 36, 0.06), 0 4px 10px rgba(43, 39, 36, 0.04), inset 2px 2px 6px rgba(255, 255, 255, 0.75);
+            --font-th: "Prompt", "Outfit", sans-serif;
+            --font-en: "Outfit", "Prompt", sans-serif;
+        }
+
+        /* CLEAN WHITE / PRINT A4 MODE */
+        body.light-mode {
+            --bg-body: #f8fafc;
+            --bg-header: rgba(255, 255, 255, 0.96);
+            --bg-card: #ffffff;
+            --bg-sub: #f1f5f9;
+            --bg-input: #ffffff;
+            --text-main: #0f172a;
+            --text-secondary: #1e293b;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --border-subtle: #e2e8f0;
+            --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+        }
+
+        body:not(.light-mode) {
+            background: linear-gradient(145deg, #FAF3E8 0%, #F7EFE2 100%) !important;
+        }
+        .card, .q-card, .cartoon-card { border-radius: 22px !important; }
+        .btn, .tab-btn { border-radius: 9999px !important; }
+
+        /* ==========================================================================
+           BASE & RESET STYLES
+           ========================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-th);
+            line-height: 1.65;
+            padding-bottom: 60px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .en {
+            font-family: var(--font-en);
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ==========================================================================
+           STICKY HEADER & NAVIGATION TABS
+           ========================================================================== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--bg-header);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 0 10px 0;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .title-group h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .badge-cyan {
+            background: var(--cyan-bg);
+            color: var(--cyan);
+            border: 1px solid var(--cyan-border);
+        }
+
+        .badge-amber {
+            background: var(--amber-bg);
+            color: var(--amber);
+            border: 1px solid var(--amber-border);
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-family: var(--font-th);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.12s ease, opacity 0.2s ease, background-color 0.2s ease;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-primary {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .btn-primary:hover { background-color: #0369a1; }
+
+        .btn-emerald {
+            background-color: #059669;
+            color: #ffffff;
+        }
+        .btn-emerald:hover { background-color: #047857; }
+
+        .btn-amber {
+            background-color: #d97706;
+            color: #ffffff;
+        }
+        .btn-amber:hover { background-color: #b45309; }
+
+        .btn-outline {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+        .btn-outline:hover {
+            border-color: var(--cyan);
+        }
+
+        /* Navigation Tabs */
+        .tabs-nav {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+            scrollbar-width: none;
+        }
+        .tabs-nav::-webkit-scrollbar { display: none; }
+
+        .tab-btn {
+            white-space: nowrap;
+            padding: 9px 15px;
+            border-radius: 12px;
+            font-family: var(--font-th);
+            font-size: 0.9rem;
+            font-weight: 700;
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background: var(--bg-card);
+        }
+
+        .tab-btn.active {
+            background-color: var(--cyan);
+            color: #082f49;
+            box-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+        }
+
+        body.light-mode .tab-btn.active {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+
+        /* ==========================================================================
+           LAYOUT CARDS, GRIDS & TYPOGRAPHY
+           ========================================================================== */
+        main {
+            margin-top: 22px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Expanded A4 Mode on Screen */
+        body.a4-expanded .tab-panel {
+            display: block !important;
+            margin-bottom: 28px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .section-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: var(--cyan-bg);
+            color: var(--cyan);
+            border: 1px solid var(--cyan-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 1.18rem;
+            font-weight: 800;
+        }
+
+        .sub-box {
+            background-color: var(--bg-sub);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+            gap: 14px;
+        }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.93rem;
+        }
+
+        th, td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--bg-sub);
+            font-weight: 800;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .txt-cyan { color: var(--cyan); font-weight: 700; }
+        .txt-amber { color: var(--amber); font-weight: 700; }
+        .txt-emerald { color: var(--emerald); font-weight: 700; }
+        .txt-rose { color: var(--rose); font-weight: 700; }
+        .txt-muted { color: var(--text-muted); font-size: 0.86rem; }
+
+        /* ==========================================================================
+           INTERACTIVE QUIZ ELEMENTS
+           ========================================================================== */
+        .quiz-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .score-pill {
+            padding: 6px 14px;
+            border-radius: 12px;
+            background: var(--emerald-bg);
+            color: var(--emerald);
+            border: 1px solid var(--emerald-border);
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .q-item {
+            background-color: var(--bg-sub);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: border-color 0.2s ease;
+        }
+
+        .q-item.correct { border-color: var(--emerald); }
+        .q-item.wrong { border-color: var(--rose); }
+
+        .choice-group {
+            display: inline-flex;
+            gap: 6px;
+            padding: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 11px;
+            margin: 4px 6px;
+            vertical-align: middle;
+        }
+
+        .choice-btn {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--text-main);
+            font-family: var(--font-en);
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .choice-btn:hover {
+            background: var(--cyan-bg);
+        }
+
+        .choice-btn.selected {
+            background: var(--cyan);
+            color: #082f49;
+        }
+
+        body.light-mode .choice-btn.selected {
+            background: #0284c7;
+            color: #ffffff;
+        }
+
+        .blank-input {
+            font-family: var(--font-en);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background-color: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: 9px;
+            padding: 6px 10px;
+            width: 155px;
+            margin: 3px 4px;
+            transition: border-color 0.2s ease;
+        }
+
+        .blank-input:focus {
+            outline: none;
+            border-color: var(--cyan);
+        }
+
+        .blank-input.input-ok {
+            border-color: var(--emerald);
+            color: var(--emerald);
+        }
+
+        .blank-input.input-err {
+            border-color: var(--rose);
+            color: var(--rose);
+        }
+
+        .feedback-box {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            line-height: 1.55;
+        }
+
+        .fb-ok {
+            background: var(--emerald-bg);
+            color: var(--emerald);
+            border: 1px solid var(--emerald-border);
+        }
+
+        .fb-err {
+            background: var(--rose-bg);
+            color: var(--rose);
+            border: 1px solid var(--rose-border);
+        }
+
+        .fb-hint {
+            background: var(--amber-bg);
+            color: var(--amber);
+            border: 1px solid var(--amber-border);
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Toast notification */
+        #toastMsg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0284c7;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        #toastMsg.show { opacity: 1; }
+
+        /* ==========================================================================
+           A4 PRINT STYLESHEET (@media print)
+           ========================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding-bottom: 0 !important;
+                font-size: 10.5pt !important;
+            }
+            header {
+                position: static !important;
+                background: #ffffff !important;
+                border-bottom: 2px solid #000000 !important;
+                padding: 0 0 10px 0 !important;
+            }
+            .no-print, .tabs-nav, .header-actions, .action-bar, #toastMsg {
+                display: none !important;
+            }
+            .tab-panel {
+                display: block !important;
+                margin-bottom: 18px !important;
+            }
+            .print-page-break {
+                page-break-before: always;
+                break-before: page;
+            }
+            .card, .sub-box, .q-item {
+                background: #ffffff !important;
+                border: 1px solid #94a3b8 !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            th {
+                background: #f1f5f9 !important;
+                color: #000000 !important;
+            }
+            .txt-cyan, .txt-amber, .txt-emerald, .txt-rose {
+                color: #000000 !important;
+                text-decoration: underline;
+            }
+            .blank-input {
+                border: none !important;
+                border-bottom: 1.5px solid #000000 !important;
+                border-radius: 0 !important;
+                background: transparent !important;
+                color: #000000 !important;
+            }
+            .choice-group {
+                border: 1px solid #64748b !important;
+                background: #ffffff !important;
+            }
+            .choice-btn {
+                color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         STICKY HEADER & CONTROLS
+         ===================================================================== -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="title-group">
+                    <div class="badges">
+                        <span class="badge badge-cyan">English Grammar • ม.2 (Grade 8)</span>
+                        <span class="badge badge-amber">สรุปเนื้อหาฉบับสมบูรณ์ + แบบฝึกหัด 4 ชุด</span>
+                    </div>
+                    <h1>ติวเข้ม <span class="en txt-cyan">Past Simple</span> vs. <span class="en txt-amber">Past Continuous</span></h1>
+                </div>
+
+                <div class="header-actions no-print">
+                    <a href="index.html" class="btn btn-outline" style="text-decoration: none;">
+                        <span>🏠</span>
+                        <span>กลับหน้า Home</span>
+                    </a>
+                    <button id="modeToggleBtn" class="btn btn-outline" onclick="togglePrintA4Mode()">
+                        <span>🖨️</span>
+                        <span id="modeToggleText">โหมดพิมพ์ A4 / Light Mode</span>
+                    </button>
+                    <button class="btn btn-emerald" onclick="downloadStandaloneHTML()">
+                        <span>⬇️</span>
+                        <span>ดาวน์โหลดไฟล์ .html</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="tabs-nav no-print" role="tablist">
+                <button class="tab-btn active" id="tabBtn-1" onclick="openTab(1)">1. คู่มือสรุปเนื้อหาฉบับสมบูรณ์</button>
+                <button class="tab-btn" id="tabBtn-2" onclick="openTab(2)">2. ชุดที่ 1: เลือกคำตอบ (10 ข้อ)</button>
+                <button class="tab-btn" id="tabBtn-3" onclick="openTab(3)">3. ชุดที่ 2: เติมคำในช่องว่าง (7 ข้อ)</button>
+                <button class="tab-btn" id="tabBtn-4" onclick="openTab(4)">4. ชุดที่ 3: ดูภาพการ์ตูน (8 ภาพ)</button>
+                <button class="tab-btn" id="tabBtn-5" onclick="openTab(5)">5. ชุดพิเศษ: Banana Test (6 ข้อ)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- =====================================================================
+             TAB 1: COMPLETE STUDY GUIDE
+             ===================================================================== -->
+        <section id="tabPanel-1" class="tab-panel active">
+            
+            <!-- 1. Structure Comparison -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-num">1</div>
+                    <h2 class="section-title">ตารางเปรียบเทียบโครงสร้างประโยค (Structure Comparison)</h2>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 18%;">ชนิดประโยค</th>
+                                <th style="width: 41%;"><span class="en txt-amber">Past Simple</span> (อดีตธรรมดา / เหตุการณ์สั้น)</th>
+                                <th style="width: 41%;"><span class="en txt-cyan">Past Continuous</span> (อดีตกำลังทำ / ต่อเนื่อง)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>บอกเล่า (+)</strong></td>
+                                <td>
+                                    <div class="en txt-amber">S + V.2</div>
+                                    <div class="en txt-muted">Ex. I walked / She went / They played</div>
+                                </td>
+                                <td>
+                                    <div class="en txt-cyan">S + was / were + V.ing</div>
+                                    <div class="en txt-muted">Ex. I was walking / They were playing</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>ปฏิเสธ (-)</strong></td>
+                                <td>
+                                    <div class="en txt-amber">S + didn't + V.1 <span style="font-weight:400; font-family:var(--font-th);">(กริยาไม่ผัน)</span></div>
+                                    <div class="en txt-muted">Ex. I didn't walk / She didn't go</div>
+                                </td>
+                                <td>
+                                    <div class="en txt-cyan">S + wasn't / weren't + V.ing</div>
+                                    <div class="en txt-muted">Ex. I wasn't walking / They weren't playing</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>คำถาม (?)</strong></td>
+                                <td>
+                                    <div class="en txt-amber">Did + S + V.1 <span style="font-weight:400; font-family:var(--font-th);">(กริยาไม่ผัน)</span>?</div>
+                                    <div class="en txt-muted">Ex. Did you walk? / Did she go?</div>
+                                </td>
+                                <td>
+                                    <div class="en txt-cyan">Was / Were + S + V.ing?</div>
+                                    <div class="en txt-muted">Ex. Was she walking? / Were they playing?</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid-2" style="margin-top: 14px;">
+                    <div class="sub-box">
+                        <span class="badge badge-cyan en">was / wasn't</span>
+                        <p style="margin-top: 6px; font-size: 0.92rem;">ใช้กับประธาน <strong>เอกพจน์ (Singular)</strong>: <span class="en"><strong>I, He, She, It</strong></span> และชื่อคน/สัตว์/สิ่งของ 1 อย่าง (เช่น <span class="en">My father, Sue, the plane</span>)</p>
+                    </div>
+                    <div class="sub-box">
+                        <span class="badge badge-amber en">were / weren't</span>
+                        <p style="margin-top: 6px; font-size: 0.92rem;">ใช้กับประธาน <strong>พหูพจน์ (Plural)</strong>: <span class="en"><strong>You, We, They</strong></span> และคน/สิ่งของตั้งแต่ 2 อย่างขึ้นไป (เช่น <span class="en">two boys, the students</span>)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Standalone Usage & Storytelling -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-num">2</div>
+                    <h2 class="section-title">การใช้เดี่ยว ๆ (Standalone Usage) และบทบาทในการเล่าเรื่อง</h2>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 22%;">ประเด็นเปรียบเทียบ</th>
+                                <th style="width: 39%;"><span class="en txt-amber">Past Simple</span></th>
+                                <th style="width: 39%;"><span class="en txt-cyan">Past Continuous</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>คำบอกเวลา<br>(Time Markers)</strong></td>
+                                <td>
+                                    <span class="en"><strong>yesterday, last night / week / year, ... ago, in 2020, when I was young</strong></span><br>
+                                    <span class="txt-muted">เน้นจุดเวลาที่เหตุการณ์เกิดขึ้นและจบลงแล้ว</span>
+                                </td>
+                                <td>
+                                    <span class="en"><strong>at 8 PM yesterday, at this time last week, all morning / all day yesterday</strong></span><br>
+                                    <span class="txt-muted">เน้นว่า ณ เวลานั้นกำลังทำสิ่งนั้นค้างอยู่</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>นิสัย/กิจวัตรในอดีต<br>(Past Habits)</strong></td>
+                                <td>
+                                    ✅ <strong>ใช้ได้</strong> (ทำเป็นประจำในอดีต แต่ปัจจุบันเลิกทำแล้ว)<br>
+                                    <span class="en txt-muted">Ex. He <strong>played</strong> football every day when he was in M.1.</span>
+                                </td>
+                                <td>
+                                    ❌ <strong>ไม่ใช้</strong> เล่ากิจวัตรปกติในอดีต<br>
+                                    <span class="txt-muted">(ยกเว้นใช้คู่กับ <em>always</em> เพื่อบ่นนิสัยที่ทำซ้ำซากน่ารำคาญ)</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>การเล่าเรื่อง<br>(Storytelling)</strong></td>
+                                <td>
+                                    <strong>เส้นเรื่องหลัก (Main Events)</strong><br>
+                                    ใช้เดินเรื่องไปข้างหน้าทีละเหตุการณ์ว่าเกิดอะไรขึ้นบ้าง
+                                </td>
+                                <td>
+                                    <strong>ฉากหลัง / บรรยากาศ (Background Scene)</strong><br>
+                                    <span class="en txt-muted">Ex. The sun <strong>was shining</strong> and birds <strong>were singing</strong>...</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. 3 Key Scenarios with SVG Diagrams -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-num">3</div>
+                    <h2 class="section-title">3 สถานการณ์หลักที่ออกสอบบ่อยที่สุด (พร้อมภาพเส้นเวลา)</h2>
+                </div>
+
+                <div class="grid-3">
+                    <!-- Scenario 1 -->
+                    <div class="sub-box">
+                        <span class="badge badge-amber">พบบ่อยอันดับ 1</span>
+                        <h3 style="margin-top: 8px; font-size: 1.02rem;">1. เหตุการณ์แทรก (Interrupted Action)</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px;">
+                            • ทำค้างอยู่ก่อน (ยาวนาน) = <span class="en txt-cyan">Past Cont.</span><br>
+                            • เกิดสั้น ๆ แทรกเข้ามา = <span class="en txt-amber">Past Simple</span>
+                        </p>
+                        <svg viewBox="0 0 240 58" style="width:100%; height:58px; margin: 10px 0; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color);">
+                            <line x1="10" y1="42" x2="230" y2="42" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3"/>
+                            <path d="M 20 24 Q 35 14, 50 24 T 80 24 T 110 24 T 140 24 T 170 24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+                            <text x="20" y="12" fill="#38bdf8" font-size="9" font-weight="bold">was washing (ทำค้างอยู่)</text>
+                            <circle cx="135" cy="42" r="5" fill="#fbbf24"/>
+                            <line x1="135" y1="24" x2="135" y2="42" stroke="#fbbf24" stroke-width="2"/>
+                            <text x="144" y="53" fill="#fbbf24" font-size="9" font-weight="bold">rang (แทรก)</text>
+                        </svg>
+                        <div class="en" style="font-size: 0.88rem;">
+                            Sue <span class="txt-cyan">was washing</span> the dishes when the phone <span class="txt-amber">rang</span>.
+                        </div>
+                    </div>
+
+                    <!-- Scenario 2 -->
+                    <div class="sub-box">
+                        <span class="badge badge-cyan">ทำคู่ขนาน</span>
+                        <h3 style="margin-top: 8px; font-size: 1.02rem;">2. ทำพร้อมกัน 2 อย่าง (Parallel Actions)</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px;">
+                            ต่างคนต่างกำลังทำกิจกรรมของตัวเองในช่วงเวลาเดียวกัน ใช้ <span class="en txt-cyan">Past Continuous</span> ทั้ง 2 ประโยค
+                        </p>
+                        <svg viewBox="0 0 240 58" style="width:100%; height:58px; margin: 10px 0; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color);">
+                            <path d="M 20 18 Q 35 10, 50 18 T 80 18 T 110 18 T 140 18 T 170 18 T 200 18" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                            <text x="20" y="10" fill="#38bdf8" font-size="8.5" font-weight="bold">Mom was cooking</text>
+                            <path d="M 20 44 Q 35 36, 50 44 T 80 44 T 110 44 T 140 44 T 170 44 T 200 44" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                            <text x="20" y="55" fill="#38bdf8" font-size="8.5" font-weight="bold">Dad was reading</text>
+                        </svg>
+                        <div class="en" style="font-size: 0.88rem;">
+                            While Mom <span class="txt-cyan">was cooking</span>, Dad <span class="txt-cyan">was reading</span>.
+                        </div>
+                    </div>
+
+                    <!-- Scenario 3 -->
+                    <div class="sub-box">
+                        <span class="badge badge-amber">เรียงลำดับ</span>
+                        <h3 style="margin-top: 8px; font-size: 1.02rem;">3. เกิดเรียงตามลำดับ (Sequential 1→2)</h3>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 4px;">
+                            ทำสิ่งแรกเสร็จแล้วทำสิ่งต่อไปทันที ไม่ได้ทำค้างไว้ ใช้ <span class="en txt-amber">Past Simple (V.2)</span> ทั้งหมด
+                        </p>
+                        <svg viewBox="0 0 240 58" style="width:100%; height:58px; margin: 10px 0; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border-color);">
+                            <line x1="20" y1="34" x2="220" y2="34" stroke="#64748b" stroke-width="2"/>
+                            <circle cx="65" cy="34" r="6" fill="#fbbf24"/>
+                            <text x="42" y="18" fill="#fbbf24" font-size="9" font-weight="bold">1. got out</text>
+                            <line x1="82" y1="34" x2="145" y2="34" stroke="#fbbf24" stroke-width="2"/>
+                            <polygon points="145,30 153,34 145,38" fill="#fbbf24"/>
+                            <circle cx="170" cy="34" r="6" fill="#fbbf24"/>
+                            <text x="152" y="18" fill="#fbbf24" font-size="9" font-weight="bold">2. went</text>
+                        </svg>
+                        <div class="en" style="font-size: 0.88rem;">
+                            Tony <span class="txt-amber">got</span> out of bed and <span class="txt-amber">went</span> to the bathroom.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Signal Words, Comma Rules & Wh-Questions -->
+            <div class="grid-2">
+                <div class="card">
+                    <div class="section-header">
+                        <div class="section-num">4</div>
+                        <h2 class="section-title">คำเชื่อม <span class="en">when / while / as</span> และกฎจุลภาค ( , )</h2>
+                    </div>
+                    <div class="sub-box" style="margin-bottom: 12px;">
+                        <p><strong class="en txt-cyan">WHILE / AS</strong> (ในขณะที่ / ระหว่างที่) 👉 ตามหลังด้วย <strong class="en txt-cyan">Past Continuous</strong> เสมอ</p>
+                        <p style="margin-top: 6px;"><strong class="en txt-amber">WHEN</strong> (เมื่อ / ตอนที่) 👉 มักตามหลังด้วย <strong class="en txt-amber">Past Simple (V.2)</strong></p>
+                    </div>
+                    <div class="sub-box" style="font-size: 0.9rem;">
+                        <p><strong>📌 กฎการวางเครื่องหมาย Comma ( , ) ในพาร์ทเขียน:</strong></p>
+                        <ul style="margin-left: 18px; margin-top: 6px;">
+                            <li><strong>วางคำเชื่อมไว้หน้าประโยค (ต้องมี <span class="txt-rose">,</span> คั่นกลาง):</strong><br>
+                            <span class="en"><strong>While</strong> I was sleeping<strong>,</strong> the phone rang.</span></li>
+                            <li style="margin-top: 6px;"><strong>วางคำเชื่อมไว้กลางประโยค (ไม่ต้องมี <span class="txt-rose">,</span> คั่น):</strong><br>
+                            <span class="en">I was sleeping <strong>when</strong> the phone rang.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <div class="section-num">5</div>
+                        <h2 class="section-title">การตั้งคำถาม <span class="en">Wh-Questions</span> (จุดตายพาร์ทเขียน)</h2>
+                    </div>
+                    <div class="sub-box" style="margin-bottom: 12px;">
+                        <span class="badge badge-cyan">ถามสิ่งที่กำลังทำค้างอยู่</span>
+                        <p class="en" style="margin-top: 6px; font-weight: 700;">Wh-word + was / were + S + V.ing ...?</p>
+                        <p class="en txt-muted" style="margin-top: 4px;">Q: What <span class="txt-cyan">were</span> they <span class="txt-cyan">doing</span> when it started to rain?<br>A: They <span class="txt-cyan">were playing</span> basketball.</p>
+                    </div>
+                    <div class="sub-box">
+                        <span class="badge badge-amber">ถามสิ่งที่ทำลงไปหลังจากนั้น</span>
+                        <p class="en" style="margin-top: 6px; font-weight: 700;">Wh-word + did + S + V.1 (ไม่ผัน) ...?</p>
+                        <p class="en txt-muted" style="margin-top: 4px;">Q: What <span class="txt-amber">did</span> they <span class="txt-amber">do</span> when it started to rain?<br>⚠️ ห้ามเขียน <span class="txt-rose" style="text-decoration: line-through;">What did they did</span> เด็ดขาด!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Spelling Rules, Stative Verbs & Irregular Verbs -->
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-num">6</div>
+                    <h2 class="section-title">กฎการสะกดคำ, กริยาต้องห้าม (Stative Verbs) และตารางกริยา 3 ช่อง</h2>
+                </div>
+
+                <div class="grid-2" style="margin-bottom: 16px;">
+                    <div class="sub-box" style="font-size: 0.9rem;">
+                        <h3 style="font-size: 1rem; margin-bottom: 8px;" class="txt-amber">✍️ กฎการเติม <span class="en">-ed</span> และ <span class="en">-ing</span></h3>
+                        <ul style="margin-left: 18px;">
+                            <li><strong>ลงท้าย <span class="en">e</span>:</strong> เติม <span class="en">d</span> ได้เลย (<span class="en">arrive → arrived</span>) / ตัด <span class="en">e</span> ทิ้งก่อนเติม <span class="en">-ing</span> (<span class="en">cycle → cycling, take → taking</span>)</li>
+                            <li style="margin-top: 5px;"><strong>ลงท้าย <span class="en">y</span>:</strong> หน้า <span class="en">y</span> เป็นพยัญชนะ เปลี่ยน <span class="en">y→i</span> เติม <span class="en">ed</span> (<span class="en">cry → cried</span>) / หน้า <span class="en">y</span> เป็นสระ เติม <span class="en">ed</span> เลย (<span class="en">play → played</span>)</li>
+                            <li style="margin-top: 5px;"><strong>สระสั้น 1 + สะกด 1:</strong> เบิ้ลตัวสะกด (<span class="en">drop → dropped, slip → slipped, run → running</span>) <em>*ยกเว้นลงท้าย w, x, y ไม่เบิ้ล</em></li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-box" style="font-size: 0.9rem;">
+                        <h3 style="font-size: 1rem; margin-bottom: 8px;" class="txt-rose">🚫 กริยาต้องห้าม 4 หมวด (Stative Verbs)</h3>
+                        <p class="txt-muted" style="margin-bottom: 6px;">กริยาบอกสภาพ/ความรู้สึก ไม่นิยมเติม <span class="en">-ing</span> ให้ใช้ <span class="en">Past Simple</span> แทน:</p>
+                        <ul style="margin-left: 18px;">
+                            <li><strong>ความรู้สึก/อารมณ์:</strong> <span class="en">love, like, hate, want, need, prefer</span></li>
+                            <li><strong>ความคิด/ความเข้าใจ:</strong> <span class="en">know, understand, believe, remember, forget</span></li>
+                            <li><strong>ประสาทสัมผัส:</strong> <span class="en">see, hear, smell, taste</span> (เช่น <span class="en">I <strong>heard</strong> the doorbell.</span>)</li>
+                            <li><strong>ความเป็นเจ้าของ:</strong> <span class="en">have (มี), own, belong</span> <em>(*ถ้า <span class="en">have a bath/lunch</span> แปลว่าอาบน้ำ/กินข้าว เติม <span class="en">-ing</span> ได้)</em></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1rem; margin-bottom: 10px;">📖 ตารางกริยาเปลี่ยนรูป (Irregular Verbs) ที่ออกในแบบฝึกหัดทั้งหมด</h3>
+                <div class="table-wrap">
+                    <table class="en">
+                        <thead>
+                            <tr>
+                                <th>V.1 (ปกติ)</th>
+                                <th>V.2 (อดีต)</th>
+                                <th style="font-family: var(--font-th);">ความหมาย</th>
+                                <th>V.1 (ปกติ)</th>
+                                <th>V.2 (อดีต)</th>
+                                <th style="font-family: var(--font-th);">ความหมาย</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>fly</td><td class="txt-amber">flew</td><td style="font-family: var(--font-th);">บิน</td><td>come</td><td class="txt-amber">came</td><td style="font-family: var(--font-th);">มา</td></tr>
+                            <tr><td>catch</td><td class="txt-amber">caught</td><td style="font-family: var(--font-th);">จับ / ติดไฟ (catch fire)</td><td>see</td><td class="txt-amber">saw</td><td style="font-family: var(--font-th);">เห็น</td></tr>
+                            <tr><td>ring</td><td class="txt-amber">rang</td><td style="font-family: var(--font-th);">ดัง (โทรศัพท์/กริ่ง)</td><td>get</td><td class="txt-amber">got</td><td style="font-family: var(--font-th);">ได้รับ / ลุกขึ้น</td></tr>
+                            <tr><td>bite</td><td class="txt-amber">bit</td><td style="font-family: var(--font-th);">กัด</td><td>go</td><td class="txt-amber">went</td><td style="font-family: var(--font-th);">ไป</td></tr>
+                            <tr><td>fall</td><td class="txt-amber">fell</td><td style="font-family: var(--font-th);">ล้ม / ตก</td><td>drink</td><td class="txt-amber">drank</td><td style="font-family: var(--font-th);">ดื่ม</td></tr>
+                            <tr><td>steal</td><td class="txt-amber">stole</td><td style="font-family: var(--font-th);">ขโมย</td><td>hear</td><td class="txt-amber">heard</td><td style="font-family: var(--font-th);">ได้ยิน</td></tr>
+                            <tr><td>break</td><td class="txt-amber">broke</td><td style="font-family: var(--font-th);">ทำแตก / หัก</td><td>take</td><td class="txt-amber">took</td><td style="font-family: var(--font-th);">หยิบไป / เอาไป</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: EXERCISE 1 - MULTIPLE CHOICE (10 ITEMS)
+             ===================================================================== -->
+        <section id="tabPanel-2" class="tab-panel print-page-break">
+            <div class="card">
+                <div class="quiz-header-bar">
+                    <div>
+                        <h2 class="section-title">แบบฝึกหัดชุดที่ 1: เลือกคำตอบที่ถูกต้อง (10 ข้อ)</h2>
+                        <p class="txt-muted">แตะเลือกคำกริยาที่ถูกต้องในแต่ละประโยค แล้วกดปุ่มตรวจคำตอบเพื่อดูคะแนนและคำอธิบาย</p>
+                    </div>
+                    <div id="scorePill-1" class="score-pill hidden">คะแนน: <span id="scoreVal-1">0</span> / 10</div>
+                </div>
+
+                <div id="quiz1Container"></div>
+
+                <div class="action-bar no-print">
+                    <button class="btn btn-primary" onclick="checkQuiz1()">✅ ตรวจคำตอบ (Check Answers)</button>
+                    <button class="btn btn-outline" onclick="resetQuiz1()">🔄 รีเซ็ต (Reset)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: EXERCISE 2 - FILL IN THE BLANKS (7 ITEMS)
+             ===================================================================== -->
+        <section id="tabPanel-3" class="tab-panel print-page-break">
+            <div class="card">
+                <div class="quiz-header-bar">
+                    <div>
+                        <h2 class="section-title">แบบฝึกหัดชุดที่ 2: ผันคำกริยาในวงเล็บ (7 ข้อ)</h2>
+                        <p class="txt-muted">พิมพ์รูป <span class="en">Past Simple (V.2)</span> หรือ <span class="en">Past Continuous (was/were + V.ing)</span> ลงในช่องว่าง</p>
+                    </div>
+                    <div id="scorePill-2" class="score-pill hidden">คะแนน: <span id="scoreVal-2">0</span> / 14 ช่อง</div>
+                </div>
+
+                <div id="quiz2Container"></div>
+
+                <div class="action-bar no-print">
+                    <button class="btn btn-primary" onclick="checkQuiz2()">✅ ตรวจคำตอบ (Check Answers)</button>
+                    <button class="btn btn-amber" onclick="showHintsQuiz2()">💡 ดูคำใบ้ (Show Hints)</button>
+                    <button class="btn btn-emerald" onclick="revealQuiz2()">👁️ แสดงเฉลยทั้งหมด (Reveal Answers)</button>
+                    <button class="btn btn-outline" onclick="resetQuiz2()">🔄 รีเซ็ต (Reset)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: EXERCISE 3 - VISUAL GRAMMAR (8 SCENES + 3 SUB-EXERCISES)
+             ===================================================================== -->
+        <section id="tabPanel-4" class="tab-panel print-page-break">
+            
+            <!-- Ex 3.1: 8 Comic Scenes -->
+            <div class="card">
+                <div class="quiz-header-bar">
+                    <div>
+                        <h2 class="section-title">แบบฝึกหัดชุดที่ 3.1: ดูภาพการ์ตูนแต่งประโยค (8 เหตุการณ์)</h2>
+                        <p class="txt-muted">ดูภาพเหตุการณ์ทั้ง 8 ภาพ แล้วฝึกแต่งประโยคที่มีทั้ง <span class="en">Past Continuous</span> และ <span class="en">Past Simple</span></p>
+                    </div>
+                </div>
+
+                <div id="visualScenesGrid" class="grid-4"></div>
+            </div>
+
+            <!-- Ex 3.2: Pictures 1-4 Positive/Negative Fill-in -->
+            <div class="card">
+                <div class="quiz-header-bar">
+                    <div>
+                        <h2 class="section-title">แบบฝึกหัดชุดที่ 3.2: เติมคำบอกเล่าหรือปฏิเสธให้ตรงกับภาพ 1–4</h2>
+                        <p class="txt-muted">ระวังตัวหลอก! ดูจากภาพว่าเขากำลังทำสิ่งนั้นจริงหรือไม่ (ถ้าไม่ได้ทำ ใช้รูปปฏิเสธ <span class="en">wasn't / weren't / didn't</span>)</p>
+                    </div>
+                    <div id="scorePill-3" class="score-pill hidden">คะแนน: <span id="scoreVal-3">0</span> / 6 ช่อง</div>
+                </div>
+
+                <div class="q-item">
+                    <span class="badge badge-cyan">ภาพที่ 1 (ตัวอย่าง)</span>
+                    <p class="en" style="margin-top: 8px;">
+                        They (sleep) <span class="txt-emerald">weren't sleeping</span> when the baby (start) <span class="txt-emerald">started</span> crying.
+                    </p>
+                    <p class="txt-muted" style="margin-top: 4px;">💡 ในภาพทั้งสองคนนั่งอ่านหนังสือและฟังเพลงอยู่ ไม่ได้หลับ จึงใช้รูปปฏิเสธ weren't sleeping</p>
+                </div>
+
+                <div id="quiz3Container"></div>
+
+                <div class="action-bar no-print">
+                    <button class="btn btn-primary" onclick="checkQuiz3()">✅ ตรวจคำตอบ (Check Answers)</button>
+                    <button class="btn btn-emerald" onclick="revealQuiz3()">👁️ แสดงเฉลย (Reveal Answers)</button>
+                    <button class="btn btn-outline" onclick="resetQuiz3()">🔄 รีเซ็ต (Reset)</button>
+                </div>
+            </div>
+
+            <!-- Ex 3.3: Pictures 5-8 Wh-Questions & Answers -->
+            <div class="card">
+                <div class="quiz-header-bar">
+                    <div>
+                        <h2 class="section-title">แบบฝึกหัดชุดที่ 3.3: ฝึกตั้งคำถาม-ตอบ 2 คู่ ตามภาพที่ 5–8</h2>
+                        <p class="txt-muted">• คำถามแรกถามว่า <strong>"กำลังทำอะไรอยู่ตอนเกิดเหตุ?"</strong> (<span class="en">Past Cont.</span>) • คำถามที่สองถามว่า <strong>"ทำอะไรต่อหลังจากนั้น?"</strong> (<span class="en">Past Simple</span>)</p>
+                    </div>
+                </div>
+
+                <div id="whQAContainer" class="grid-2"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 5: BONUS EXERCISE - BANANA GRAMMAR TEST (6 ITEMS)
+             ===================================================================== -->
+        <section id="tabPanel-5" class="tab-panel print-page-break">
+            <div class="card">
+                <div class="quiz-header-bar">
+                    <div>
+                        <h2 class="section-title">🍌 แบบฝึกหัดพิเศษ: Banana English Grammar Test (6 ข้อ)</h2>
+                        <p class="txt-muted">ทบทวนความแม่นยำกับแก๊งการ์ตูนกล้วยหอม! ผันคำกริยาในวงเล็บให้ถูกต้องทั้ง 2 ช่อง</p>
+                    </div>
+                    <div id="scorePill-5" class="score-pill hidden">คะแนน: <span id="scoreVal-5">0</span> / 12 ช่อง</div>
+                </div>
+
+                <div id="bananaQuizContainer" class="grid-2"></div>
+
+                <div class="action-bar no-print">
+                    <button class="btn btn-primary" onclick="checkBananaQuiz()">✅ ตรวจคำตอบ (Check Answers)</button>
+                    <button class="btn btn-emerald" onclick="revealBananaQuiz()">👁️ แสดงเฉลยทั้งหมด (Reveal Answers)</button>
+                    <button class="btn btn-outline" onclick="resetBananaQuiz()">🔄 รีเซ็ต (Reset)</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toastMsg"></div>
+
+    <!-- =========================================================================
+         JAVASCRIPT LOGIC (SELF-CONTAINED, ZERO EXTERNAL DEPENDENCIES)
+         ========================================================================= -->
+    <script>
+        /* -------------------------------------------------------------------------
+           1. DATA DEFINITIONS
+           ------------------------------------------------------------------------- */
+        const quiz1Data = [
+            {
+                id: 1,
+                before: "The plane",
+                options: ["WAS FLYING", "FLEW"],
+                after: "to Paris when it crashed.",
+                answer: "WAS FLYING",
+                explanation: "เครื่องบินกำลังบินอยู่ (เหตุการณ์ยาวนานต่อเนื่อง = Past Continuous) แล้วเกิดเหตุการณ์เครื่องบินตกแทรกเข้ามา (when it crashed)"
+            },
+            {
+                id: 2,
+                before: "The students",
+                options: ["WAITED", "WERE WAITING"],
+                after: "for the bus when it started to rain.",
+                answer: "WERE WAITING",
+                explanation: "นักเรียนกำลังยืนรอรถเมล์อยู่ (Past Continuous) แล้วฝนก็เริ่มตกลงมาแทรก (when it started to rain)"
+            },
+            {
+                id: 3,
+                before: "We were crossing when the traffic lights",
+                options: ["TURNED", "WAS TURNING"],
+                after: "red.",
+                answer: "TURNED",
+                explanation: "เรากำลังข้ามถนนอยู่ แล้วไฟจราจรก็เปลี่ยนเป็นสีแดง (เหตุการณ์สั้น ๆ ที่เกิดแทรกหลัง when ใช้ Past Simple: TURNED)"
+            },
+            {
+                id: 4,
+                before: "When their mother called, the children",
+                options: ["PLAYED", "WERE PLAYING"],
+                after: "games.",
+                answer: "WERE PLAYING",
+                explanation: "ตอนที่แม่โทรมา (เหตุการณ์แทรก) เด็ก ๆ กำลังเล่นเกมอยู่ก่อนแล้ว (Past Continuous: WERE PLAYING)"
+            },
+            {
+                id: 5,
+                before: "Sue",
+                options: ["WAS WASHING", "WASHED"],
+                after: "the dishes when the phone rang.",
+                answer: "WAS WASHING",
+                explanation: "ซูกำลังล้างจานอยู่ (Past Continuous) แล้วโทรศัพท์ก็ดังขึ้นแทรก (when the phone rang)"
+            },
+            {
+                id: 6,
+                before: "My father",
+                options: ["WAS COOKING", "COOKED"],
+                after: "lunch when I got home.",
+                answer: "WAS COOKING",
+                explanation: "พ่อกำลังทำอาหารกลางวันอยู่ตอนที่ฉันกลับถึงบ้าน (⚠️ หมายเหตุ: ในใบงานต้นฉบับพิมพ์ตัวเลือกผิดเป็น WERE COOKING แต่ประธานคือ My father คนเดียว จึงต้องแก้เป็น WAS COOKING ครับ)"
+            },
+            {
+                id: 7,
+                before: "Jim",
+                options: ["WAS BREAKING", "BROKE"],
+                after: "his leg when he was playing golf.",
+                answer: "BROKE",
+                explanation: "จิมขาหัก (เหตุการณ์สั้น ๆ เกิดขึ้นทันที = Past Simple: BROKE) ในขณะที่เขากำลังเล่นกอล์ฟอยู่"
+            },
+            {
+                id: 8,
+                before: "My brother was jumping on the bed when my mum",
+                options: ["WALKED", "WAS WALKING"],
+                after: "in.",
+                answer: "WALKED",
+                explanation: "น้องชายกำลังกระโดดเล่นบนเตียงอยู่ แล้วแม่ก็เดินเข้ามาแทรก (เหตุการณ์สั้นหลัง when ใช้ Past Simple: WALKED)"
+            },
+            {
+                id: 9,
+                before: "Someone",
+                options: ["WAS TAKING", "TOOK"],
+                after: "Peter's bag while he was making a phone call.",
+                answer: "TOOK",
+                explanation: "มีคนหยิบกระเป๋าของปีเตอร์ไป (เหตุการณ์สั้น = Past Simple: TOOK) ระหว่างที่เขากำลังคุยโทรศัพท์อยู่ (while he was making...)"
+            },
+            {
+                id: 10,
+                before: "When I",
+                options: ["ARRIVED", "WAS ARRIVING"],
+                after: ", I went into the kitchen.",
+                answer: "ARRIVED",
+                explanation: "เป็นเหตุการณ์เกิดต่อเนื่องตามลำดับ (1 → 2): พอฉันมาถึง ฉันก็เดินเข้าครัวทันที ไม่ได้ทำค้างไว้ จึงใช้ Past Simple (ARRIVED) ทั้งคู่"
+            }
+        ];
+
+        const quiz2Data = [
+            {
+                id: 1,
+                parts: ["When the teacher ", " (come) into the room, two boys ", " (play) football."],
+                answers: ["came", "were playing"],
+                hint: "ช่องแรกเป็นเหตุการณ์สั้น (ครูเดินเข้ามา) / ช่องสองเป็นสิ่งที่เด็ก 2 คนกำลังทำอยู่",
+                explanation: "ครูเดินเข้ามา (came) ตอนที่เด็กชาย 2 คนกำลังเตะฟุตบอล (were playing)"
+            },
+            {
+                id: 2,
+                parts: ["Peter ", " (turn on) the TV, but nothing ", " (happen)."],
+                answers: ["turned on", "happened"],
+                hint: "เหตุการณ์เกิดต่อเนื่องตามลำดับ (เปิดทีวี → ไม่มีอะไรเกิดขึ้น) ใช้ V.2 ทั้งสองช่อง",
+                explanation: "เกิดตามลำดับ: ปีเตอร์เปิดทีวี (turned on) แต่ไม่มีอะไรเกิดขึ้น (happened)"
+            },
+            {
+                id: 3,
+                parts: ["When Helen ", " (walk) to school, she ", " (see) the old man again."],
+                answers: ["was walking", "saw"],
+                hint: "เฮเลนกำลังเดินไปโรงเรียน (ทำต่อเนื่อง) แล้วก็เห็นชายชรา (เหตุการณ์แทรก)",
+                explanation: "ขณะที่เฮเลนกำลังเดินไปโรงเรียน (was walking) เธอก็เห็นชายชราอีกครั้ง (saw)"
+            },
+            {
+                id: 4,
+                parts: ["While we ", " (run) in the park, Mary ", " (fall over)."],
+                answers: ["were running", "fell over"],
+                hint: "หลัง While ใช้ Past Continuous (อย่าลืมเบิ้ล n ใน run) ส่วน fall ผันเป็น fell",
+                explanation: "ระหว่างที่พวกเรากำลังวิ่ง (were running) แมรี่ก็หกล้ม (fell over)"
+            },
+            {
+                id: 5,
+                parts: ["At 7.00 Tony ", " (get) out of bed, and ", " (go) into the bathroom."],
+                answers: ["got", "went"],
+                hint: "เหตุการณ์เกิดตามลำดับตอน 7 โมงเช้า (ลุกจากเตียง → เดินเข้าห้องน้ำ) ใช้ V.2 ทั้งคู่",
+                explanation: "ตอน 7 โมง โทนี่ลุกจากเตียง (got) แล้วเดินเข้าห้องน้ำ (went)"
+            },
+            {
+                id: 6,
+                parts: ["While Kate ", " (drink) some milk, she ", " (drop) the glass."],
+                answers: ["was drinking", "dropped"],
+                hint: "หลัง While ใช้ was drinking ส่วน drop สระเสียงสั้นตัวสะกดตัวเดียว ต้องเบิ้ล p ก่อนเติม ed",
+                explanation: "ระหว่างที่เคทกำลังดื่มนม (was drinking) เธอก็ทำแก้วตก (dropped)"
+            },
+            {
+                id: 7,
+                parts: ["While I ", " (listen) to music, I ", " (hear) the doorbell."],
+                answers: ["was listening", "heard"],
+                hint: "กำลังฟังเพลง (was listening) ส่วน hear เป็น Stative Verb และเกิดแทรก ใช้ heard",
+                explanation: "ระหว่างที่ฉันกำลังฟังเพลง (was listening) ฉันก็ได้ยินเสียงกริ่งประตู (heard)"
+            }
+        ];
+
+        const visualScenesData = [
+            {
+                num: 1,
+                title: "ภาพที่ 1: ห้องนั่งเล่น",
+                desc: "ทั้งสองคนกำลังพักผ่อนบนโซฟา ตอนที่ทารกเริ่มร้องไห้",
+                sample: "They were relaxing in the living room when the baby started crying.",
+                svg: `<svg viewBox="0 0 200 115" style="width:100%; height:115px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <rect x="145" y="14" width="42" height="86" fill="none" stroke="#64748b" stroke-width="2"/>
+                        <circle cx="166" cy="48" r="7" fill="#fbbf24"/>
+                        <text x="148" y="34" font-size="9" fill="#fb7185" font-weight="bold">WAH! 😭</text>
+                        <rect x="15" y="64" width="115" height="36" rx="6" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="42" cy="46" r="8" fill="#cbd5e1"/>
+                        <rect x="33" y="55" width="18" height="20" rx="4" fill="#38bdf8"/>
+                        <rect x="48" y="54" width="12" height="10" fill="#f8fafc"/>
+                        <circle cx="98" cy="46" r="8" fill="#cbd5e1"/>
+                        <rect x="89" y="55" width="18" height="20" rx="4" fill="#fbbf24"/>
+                        <text x="108" y="42" font-size="11">🎵</text>
+                      </svg>`
+            },
+            {
+                num: 2,
+                title: "ภาพที่ 2: ถนนหน้าโรงเรียน",
+                desc: "เด็กสาวกำลังปั่นจักรยาน ตอนที่รถเก๋ง 2 คันชนกัน",
+                sample: "Two cars crashed while she was cycling to school.",
+                svg: `<svg viewBox="0 0 200 115" style="width:100%; height:115px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <line x1="0" y1="95" x2="200" y2="95" stroke="#64748b" stroke-width="2"/>
+                        <rect x="15" y="68" width="46" height="22" rx="4" fill="#fb7185" fill-opacity="0.35" stroke="#fb7185" stroke-width="2"/>
+                        <rect x="72" y="68" width="46" height="22" rx="4" fill="#fbbf24" fill-opacity="0.35" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="52" y="62" font-size="14">💥</text>
+                        <circle cx="152" cy="86" r="8" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="180" cy="86" r="8" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <path d="M152 86 L166 74 L180 86 M166 74 L163 64" stroke="#38bdf8" stroke-width="2" fill="none"/>
+                        <circle cx="164" cy="54" r="6" fill="#38bdf8"/>
+                        <text x="145" y="42" font-size="9" fill="#38bdf8" font-weight="bold">Cycling 🚲</text>
+                      </svg>`
+            },
+            {
+                num: 3,
+                title: "ภาพที่ 3: โต๊ะทำการบ้าน",
+                desc: "เขากำลังทำการบ้านภาษาอังกฤษ ตอนที่คอมพิวเตอร์ติดไฟ",
+                sample: "He was doing his English homework when the computer caught fire.",
+                svg: `<svg viewBox="0 0 200 115" style="width:100%; height:115px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <line x1="15" y1="92" x2="185" y2="92" stroke="#64748b" stroke-width="3"/>
+                        <rect x="22" y="48" width="24" height="44" rx="2" fill="#475569"/>
+                        <text x="22" y="42" font-size="18">🔥</text>
+                        <rect x="54" y="45" width="48" height="34" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="58" y="60" font-size="6.5" fill="#38bdf8" font-weight="bold">ENGLISH</text>
+                        <text x="58" y="69" font-size="6.5" fill="#38bdf8">HOMEWORK</text>
+                        <circle cx="142" cy="52" r="9" fill="#fbbf24"/>
+                        <path d="M130 88 L134 65 L150 65 L154 88" fill="#38bdf8"/>
+                        <text x="155" y="48" font-size="14">😱</text>
+                      </svg>`
+            },
+            {
+                num: 4,
+                title: "ภาพที่ 4: หน้าร้านรองเท้า",
+                desc: "ผู้หญิงกำลังดูของหน้าร้าน ตอนที่สุนัขวิ่งเข้ามากัดเธอ",
+                sample: "She was looking in the shop window when a dog bit her.",
+                svg: `<svg viewBox="0 0 200 115" style="width:100%; height:115px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <rect x="135" y="18" width="52" height="76" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="148" y="55" font-size="16">👠</text>
+                        <circle cx="112" cy="44" r="8" fill="#fbbf24"/>
+                        <rect x="104" y="54" width="16" height="38" rx="4" fill="#ec4899"/>
+                        <rect x="52" y="72" width="34" height="16" rx="5" fill="#94a3b8"/>
+                        <circle cx="90" cy="72" r="8" fill="#94a3b8"/>
+                        <text x="82" y="59" font-size="10" fill="#fb7185" font-weight="bold">CHOMP!</text>
+                      </svg>`
+            },
+            {
+                num: 5,
+                title: "ภาพที่ 5: หน้าบ้านตอนกลางคืน",
+                desc: "โจรกำลังขโมยทีวี ตอนที่ตำรวจเดินมาเห็นเข้าพอดี",
+                sample: "He was stealing a TV when the policeman arrived.",
+                svg: `<svg viewBox="0 0 200 115" style="width:100%; height:115px; border-radius:10px; background:#090e1a; border:1px solid #334155;">
+                        <text x="14" y="24" font-size="12">🌙</text>
+                        <circle cx="38" cy="52" r="7" fill="#38bdf8"/>
+                        <rect x="30" y="61" width="16" height="32" rx="3" fill="#0284c7"/>
+                        <text x="24" y="42" font-size="8.5" fill="#38bdf8" font-weight="bold">POLICE</text>
+                        <circle cx="145" cy="50" r="8" fill="#cbd5e1"/>
+                        <rect x="138" y="47" width="14" height="4" fill="#0f172a"/>
+                        <rect x="136" y="60" width="18" height="34" rx="3" fill="#64748b"/>
+                        <rect x="108" y="56" width="26" height="22" rx="2" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>
+                        <text x="113" y="70" font-size="8" fill="#0f172a" font-weight="bold">TV</text>
+                      </svg>`
+            },
+            {
+                num: 6,
+                title: "ภาพที่ 6: สนามบาสเกตบอล",
+                desc: "เด็กชาย 2 คนกำลังเล่นบาสเกตบอล ตอนที่ฝนเริ่มตก",
+                sample: "They were playing basketball when it started to rain.",
+                svg: `<svg viewBox="0 0 200 115" style="width:100%; height:115px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <text x="20" y="24" font-size="14">🌧️ 🌧️ 🌧️</text>
+                        <line x1="175" y1="25" x2="175" y2="95" stroke="#64748b" stroke-width="3"/>
+                        <ellipse cx="162" cy="42" rx="10" ry="3" fill="none" stroke="#fb7185" stroke-width="2"/>
+                        <circle cx="65" cy="58" r="7" fill="#fbbf24"/>
+                        <rect x="58" y="66" width="14" height="26" rx="3" fill="#38bdf8"/>
+                        <circle cx="118" cy="54" r="7" fill="#fbbf24"/>
+                        <rect x="111" y="62" width="14" height="28" rx="3" fill="#34d399"/>
+                        <text x="130" y="44" font-size="13">🏀</text>
+                      </svg>`
+            },
+            {
+                num: 7,
+                title: "ภาพที่ 7: ห้องน้ำ",
+                desc: "ผู้หญิงกำลังนอนแช่ในอ่างอาบน้ำ ตอนที่โทรศัพท์ดังขึ้น",
+                sample: "She was having a bath when the phone rang.",
+                svg: `<svg viewBox="0 0 200 115" style="width:100%; height:115px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <rect x="22" y="24" width="34" height="24" rx="4" fill="#fbbf24" fill-opacity="0.2" stroke="#fbbf24" stroke-width="1.5"/>
+                        <text x="29" y="40" font-size="13">☎️🔔</text>
+                        <path d="M75 68 L180 68 L170 98 L85 98 Z" fill="#38bdf8" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="155" cy="58" r="8" fill="#fbbf24"/>
+                        <text x="95" y="65" font-size="11">🫧🫧🫧</text>
+                      </svg>`
+            },
+            {
+                num: 8,
+                title: "ภาพที่ 8: ป้ายรถเมล์",
+                desc: "เด็กสาว 2 คนกำลังรอรถเมล์ ตอนที่เห็นจานบิน UFO",
+                sample: "They were waiting at the bus stop when they saw a UFO.",
+                svg: `<svg viewBox="0 0 200 115" style="width:100%; height:115px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <ellipse cx="55" cy="28" rx="22" ry="7" fill="#34d399"/>
+                        <path d="M43 25 Q55 12 67 25" fill="#38bdf8"/>
+                        <text x="28" y="48" font-size="9" fill="#34d399" font-weight="bold">A UFO! 🛸</text>
+                        <line x1="115" y1="30" x2="115" y2="98" stroke="#64748b" stroke-width="2.5"/>
+                        <rect x="102" y="30" width="26" height="16" rx="2" fill="#fbbf24"/>
+                        <text x="105" y="41" font-size="6.5" fill="#0f172a" font-weight="bold">BUS STOP</text>
+                        <circle cx="145" cy="56" r="7" fill="#fbbf24"/>
+                        <rect x="138" y="64" width="14" height="30" rx="3" fill="#ec4899"/>
+                        <circle cx="170" cy="58" r="7" fill="#fbbf24"/>
+                        <rect x="163" y="66" width="14" height="28" rx="3" fill="#8b5cf6"/>
+                      </svg>`
+            }
+        ];
+
+        const quiz3Data = [
+            {
+                pic: 2,
+                parts: ["She (have) ", " an accident while she (cycle) ", " to school."],
+                answers: [["didn't have", "did not have"], ["was cycling"]],
+                explanation: "ในภาพรถเก๋ง 2 คันชนกัน ส่วนเด็กสาวปั่นจักรยานผ่านไปเฉย ๆ ไม่ได้เกิดอุบัติเหตุ จึงใช้รูปปฏิเสธ didn't have และ while + was cycling"
+            },
+            {
+                pic: 3,
+                parts: ["He (do) ", " his English homework when the computer (catch) ", " fire."],
+                answers: [["was doing"], ["caught"]],
+                explanation: "เขากำลังทำการบ้านภาษาอังกฤษอยู่ (was doing) ตอนที่คอมพิวเตอร์ติดไฟ (catch ผันเป็นช่อง 2 คือ caught)"
+            },
+            {
+                pic: 4,
+                parts: ["She (play) ", " with the dog when it (decide) ", " to bite her."],
+                answers: [["wasn't playing", "was not playing"], ["decided"]],
+                explanation: "ในภาพเธอกำลังยืนดูของในตู้กระจกร้านค้า ไม่ได้เล่นกับสุนัข จึงใช้รูปปฏิเสธ wasn't playing และ decided (V.2)"
+            }
+        ];
+
+        const whQAData = [
+            {
+                title: "ภาพที่ 5: โจรขโมยทีวี (ตัวอย่างในชีต)",
+                q1: "What was he doing when the policeman arrived?",
+                a1: "He was stealing a TV.",
+                q2: "What did he do when the policeman arrived?",
+                a2: "He dropped the TV and ran away.",
+                isExample: true
+            },
+            {
+                title: "ภาพที่ 6: เล่นบาสเกตบอลกลางสายฝน",
+                q1: "What were they doing when it started to rain?",
+                a1: "They were playing basketball.",
+                q2: "What did they do when it started to rain?",
+                a2: "They stopped playing and ran home. (หรือ took shelter)",
+                isExample: false
+            },
+            {
+                title: "ภาพที่ 7: นอนแช่ในอ่างอาบน้ำ",
+                q1: "What was she doing when the phone rang?",
+                a1: "She was having a bath. (หรือ taking a bath)",
+                q2: "What did she do when the phone rang?",
+                a2: "She got out of the bath and answered it. (หรือ ignored it)",
+                isExample: false
+            },
+            {
+                title: "ภาพที่ 8: ยืนรอที่ป้ายรถเมล์",
+                q1: "What were they doing when they saw a UFO?",
+                a1: "They were waiting for a bus (at the bus stop).",
+                q2: "What did they do when they saw a UFO?",
+                a2: "They screamed and ran away. (หรือ took a photo)",
+                isExample: false
+            }
+        ];
+
+        const bananaQuizData = [
+            {
+                id: 1,
+                parts: ["Ben (do) ", " his English homework when the computer (catch) ", " fire."],
+                answers: ["was doing", "caught"],
+                explanation: "Ben กำลังทำการบ้าน (was doing) ตอนที่คอมพิวเตอร์ติดไฟ (caught)",
+                svg: `<svg viewBox="0 0 180 95" style="width:100%; height:95px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <path d="M55 75 Q45 45 62 22 Q70 35 68 75 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <circle cx="62" cy="42" r="2.5" fill="#0f172a"/>
+                        <ellipse cx="62" cy="52" rx="3" ry="4" fill="#ef4444"/>
+                        <rect x="92" y="36" width="38" height="28" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                        <text x="96" y="52" font-size="6" fill="#38bdf8" font-weight="bold">HOMEWORK</text>
+                        <rect x="136" y="38" width="18" height="36" fill="#475569"/>
+                        <text x="134" y="34" font-size="16">🔥</text>
+                      </svg>`
+            },
+            {
+                id: 2,
+                parts: ["The banana students (wait) ", " for the bus when it (start) ", " to rain."],
+                answers: ["were waiting", "started"],
+                explanation: "ประธานเป็นพหูพจน์ (students) ใช้ were waiting ตอนที่ฝนเริ่มตก (started)",
+                svg: `<svg viewBox="0 0 180 95" style="width:100%; height:95px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <line x1="30" y1="22" x2="30" y2="85" stroke="#94a3b8" stroke-width="2"/>
+                        <rect x="20" y="22" width="22" height="14" rx="2" fill="#38bdf8"/>
+                        <text x="22" y="31" font-size="6" fill="#0f172a" font-weight="bold">BUS</text>
+                        <path d="M62 82 Q54 52 68 30 Q76 45 74 82 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <path d="M90 82 Q82 52 96 30 Q104 45 102 82 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <text x="120" y="35" font-size="15">🌧️🌧️</text>
+                      </svg>`
+            },
+            {
+                id: 3,
+                parts: ["Captain Banana (fly) ", " to Paris when the engine (fail) ", "."],
+                answers: ["was flying", "failed"],
+                explanation: "กัปตันกล้วยกำลังบินไปปารีส (was flying) ตอนที่เครื่องยนต์ขัดข้อง (failed)",
+                svg: `<svg viewBox="0 0 180 95" style="width:100%; height:95px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <ellipse cx="92" cy="52" rx="36" ry="12" fill="#cbd5e1"/>
+                        <path d="M86 42 Q84 26 94 22 Q98 30 96 42 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+                        <text x="40" y="55" font-size="15">💨⚡</text>
+                        <text x="142" y="75" font-size="14">🗼</text>
+                      </svg>`
+            },
+            {
+                id: 4,
+                parts: ["While the banana kids (play) ", " basketball, it suddenly (start) ", " to rain."],
+                answers: ["were playing", "started"],
+                explanation: "หลัง While ใช้ were playing (kids พหูพจน์) และเหตุการณ์แทรกใช้ started",
+                svg: `<svg viewBox="0 0 180 95" style="width:100%; height:95px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <line x1="145" y1="22" x2="145" y2="85" stroke="#94a3b8" stroke-width="2.5"/>
+                        <ellipse cx="134" cy="36" rx="9" ry="3" fill="none" stroke="#fb7185" stroke-width="2"/>
+                        <path d="M75 82 Q66 50 82 28 Q90 42 88 82 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <text x="96" y="42" font-size="14">🏀</text>
+                        <text x="22" y="30" font-size="14">🌧️🌧️</text>
+                      </svg>`
+            },
+            {
+                id: 5,
+                parts: ["Mrs. Banana (have) ", " a bath when the telephone (ring) ", "."],
+                answers: ["was having", "rang"],
+                explanation: "have a bath แปลว่าอาบน้ำ (เติม -ing ได้ = was having) ส่วน ring ผันเป็น rang",
+                svg: `<svg viewBox="0 0 180 95" style="width:100%; height:95px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <path d="M35 55 L115 55 L106 82 L44 82 Z" fill="#38bdf8" fill-opacity="0.3" stroke="#38bdf8" stroke-width="2"/>
+                        <path d="M55 55 Q52 38 62 28 Q68 38 66 55 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+                        <text x="72" y="52" font-size="10">🫧🫧</text>
+                        <text x="132" y="48" font-size="16">☎️🔔</text>
+                      </svg>`
+            },
+            {
+                id: 6,
+                parts: ["While Barney Banana (cycle) ", " to school, he (slip) ", " on a peel."],
+                answers: ["was cycling", "slipped"],
+                explanation: "cycle ตัด e เติม ing (was cycling) ส่วน slip เบิ้ล p ก่อนเติม ed (slipped)",
+                svg: `<svg viewBox="0 0 180 95" style="width:100%; height:95px; border-radius:10px; background:#0f172a; border:1px solid #334155;">
+                        <line x1="15" y1="80" x2="165" y2="80" stroke="#64748b" stroke-width="2"/>
+                        <circle cx="58" cy="72" r="7" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="84" cy="72" r="7" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <path d="M68 62 Q64 42 75 26 Q81 38 78 62 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+                        <text x="112" y="75" font-size="14">🍌💥</text>
+                      </svg>`
+            }
+        ];
+
+        /* -------------------------------------------------------------------------
+           2. TAB, THEME & STANDALONE DOWNLOAD FUNCTIONS
+           ------------------------------------------------------------------------- */
+        function openTab(tabIndex) {
+            // Exit A4 expanded view if user clicks a specific tab
+            if (document.body.classList.contains('a4-expanded')) {
+                document.body.classList.remove('a4-expanded');
+            }
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById('tabPanel-' + tabIndex).classList.add('active');
+            document.getElementById('tabBtn-' + tabIndex).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function togglePrintA4Mode() {
+            const body = document.body;
+            const isLight = body.classList.toggle('light-mode');
+            const label = document.getElementById('modeToggleText');
+
+            if (isLight) {
+                body.classList.add('a4-expanded');
+                label.textContent = 'กลับสู่โหมดกลางคืน (Dark Mode)';
+                showToast('สลับเป็นโหมดสว่างและขยายทุกหัวข้อพร้อมพิมพ์ A4 แล้ว (กด Ctrl+P หรือแชร์→พิมพ์)');
+            } else {
+                body.classList.remove('a4-expanded');
+                label.textContent = 'โหมดพิมพ์ A4 / Light Mode';
+                openTab(1);
+            }
+        }
+
+        function downloadStandaloneHTML() {
+            try {
+                // Capture clean current HTML document source
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'past-simple-vs-past-continuous-m2.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('✅ กำลังดาวน์โหลดไฟล์ past-simple-vs-past-continuous-m2.html');
+            } catch (err) {
+                showToast('⚠️ หากดาวน์โหลดอัตโนมัติไม่ได้ ให้กด Cmd+S / Ctrl+S เพื่อบันทึกหน้าเว็บครับ');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3800);
+        }
+
+        function cleanStr(s) {
+            return s.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        /* -------------------------------------------------------------------------
+           3. QUIZ 1: MULTIPLE CHOICE (10 ITEMS)
+           ------------------------------------------------------------------------- */
+        let q1Answers = {};
+
+        function renderQuiz1() {
+            const container = document.getElementById('quiz1Container');
+            container.innerHTML = quiz1Data.map(item => `
+                <div class="q-item" id="q1-box-${item.id}">
+                    <div class="en" style="font-size: 1rem;">
+                        <strong class="txt-cyan">${item.id}.</strong> ${item.before}
+                        <span class="choice-group">
+                            ${item.options.map(opt => `
+                                <button type="button" class="choice-btn q1-btn-${item.id}"
+                                    id="q1-opt-${item.id}-${opt.replace(/\s+/g, '_')}"
+                                    onclick="pickQuiz1(${item.id}, '${opt}')">${opt}</button>
+                            `).join('')}
+                        </span>
+                        ${item.after}
+                    </div>
+                    <div id="q1-fb-${item.id}" class="feedback-box hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function pickQuiz1(id, val) {
+            q1Answers[id] = val;
+            document.querySelectorAll(`.q1-btn-${id}`).forEach(b => b.classList.remove('selected'));
+            document.getElementById(`q1-opt-${id}-${val.replace(/\s+/g, '_')}`).classList.add('selected');
+        }
+
+        function checkQuiz1() {
+            let score = 0;
+            quiz1Data.forEach(item => {
+                const picked = q1Answers[item.id];
+                const box = document.getElementById(`q1-box-${item.id}`);
+                const fb = document.getElementById(`q1-fb-${item.id}`);
+                box.classList.remove('correct', 'wrong');
+                fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+
+                if (picked === item.answer) {
+                    score++;
+                    box.classList.add('correct');
+                    fb.classList.add('fb-ok');
+                    fb.innerHTML = `✅ <strong>ถูกต้อง!</strong> — ${item.explanation}`;
+                } else {
+                    box.classList.add('wrong');
+                    fb.classList.add('fb-err');
+                    const status = picked ? `เลือก "${picked}"` : "ยังไม่ได้เลือก";
+                    fb.innerHTML = `❌ <strong>ยังไม่ถูก</strong> (${status}) • เฉลยคือ <strong class="en">${item.answer}</strong><br>💡 ${item.explanation}`;
+                }
+            });
+            document.getElementById('scoreVal-1').textContent = score;
+            document.getElementById('scorePill-1').classList.remove('hidden');
+        }
+
+        function resetQuiz1() {
+            q1Answers = {};
+            document.getElementById('scorePill-1').classList.add('hidden');
+            renderQuiz1();
+        }
+
+        /* -------------------------------------------------------------------------
+           4. QUIZ 2: FILL IN THE BLANKS (7 ITEMS)
+           ------------------------------------------------------------------------- */
+        function renderQuiz2() {
+            const container = document.getElementById('quiz2Container');
+            container.innerHTML = quiz2Data.map(item => `
+                <div class="q-item" id="q2-box-${item.id}">
+                    <div class="en" style="font-size: 1rem;">
+                        <strong class="txt-cyan">${item.id}.</strong> ${item.parts[0]}
+                        <input type="text" class="blank-input" id="q2-in-${item.id}-0" placeholder="ช่องที่ 1" autocomplete="off">
+                        ${item.parts[1]}
+                        <input type="text" class="blank-input" id="q2-in-${item.id}-1" placeholder="ช่องที่ 2" autocomplete="off">
+                        ${item.parts[2]}
+                    </div>
+                    <div id="q2-fb-${item.id}" class="feedback-box hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkQuiz2() {
+            let score = 0;
+            quiz2Data.forEach(item => {
+                const in0 = document.getElementById(`q2-in-${item.id}-0`);
+                const in1 = document.getElementById(`q2-in-${item.id}-1`);
+                const box = document.getElementById(`q2-box-${item.id}`);
+                const fb = document.getElementById(`q2-fb-${item.id}`);
+
+                const ok0 = cleanStr(in0.value) === item.answers[0];
+                const ok1 = cleanStr(in1.value) === item.answers[1];
+                if (ok0) score++;
+                if (ok1) score++;
+
+                [in0, in1].forEach((el, i) => {
+                    el.classList.remove('input-ok', 'input-err');
+                    el.classList.add((i === 0 ? ok0 : ok1) ? 'input-ok' : 'input-err');
+                });
+
+                box.classList.remove('correct', 'wrong');
+                fb.classList.remove('hidden', 'fb-ok', 'fb-err', 'fb-hint');
+
+                if (ok0 && ok1) {
+                    box.classList.add('correct');
+                    fb.classList.add('fb-ok');
+                    fb.innerHTML = `✅ <strong>ถูกต้องทั้ง 2 ช่อง!</strong> — ${item.explanation}`;
+                } else {
+                    box.classList.add('wrong');
+                    fb.classList.add('fb-err');
+                    fb.innerHTML = `❌ <strong>เฉลย:</strong> ช่องที่ 1 = <strong class="en">${item.answers[0]}</strong> | ช่องที่ 2 = <strong class="en">${item.answers[1]}</strong><br>💡 ${item.explanation}`;
+                }
+            });
+            document.getElementById('scoreVal-2').textContent = score;
+            document.getElementById('scorePill-2').classList.remove('hidden');
+        }
+
+        function showHintsQuiz2() {
+            quiz2Data.forEach(item => {
+                const fb = document.getElementById(`q2-fb-${item.id}`);
+                fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+                fb.classList.add('fb-hint');
+                fb.innerHTML = `💡 <strong>คำใบ้:</strong> ${item.hint}`;
+            });
+        }
+
+        function revealQuiz2() {
+            quiz2Data.forEach(item => {
+                document.getElementById(`q2-in-${item.id}-0`).value = item.answers[0];
+                document.getElementById(`q2-in-${item.id}-1`).value = item.answers[1];
+            });
+            checkQuiz2();
+        }
+
+        function resetQuiz2() {
+            document.getElementById('scorePill-2').classList.add('hidden');
+            renderQuiz2();
+        }
+
+        /* -------------------------------------------------------------------------
+           5. QUIZ 3: VISUAL GRAMMAR (8 SCENES, EX 3.2, EX 3.3)
+           ------------------------------------------------------------------------- */
+        function renderVisualScenes() {
+            const grid = document.getElementById('visualScenesGrid');
+            grid.innerHTML = visualScenesData.map(s => `
+                <div class="sub-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <div style="font-weight:800; margin-bottom:8px;" class="txt-cyan">${s.title}</div>
+                        ${s.svg}
+                        <p style="font-size:0.84rem; margin-top:8px;">${s.desc}</p>
+                    </div>
+                    <div style="margin-top:10px;">
+                        <button type="button" class="btn btn-outline no-print" style="width:100%; padding:6px 10px; font-size:0.8rem;" onclick="toggleSceneSample(${s.num})">
+                            👁️ ดูประโยคตัวอย่าง
+                        </button>
+                        <div id="sceneSample-${s.num}" class="feedback-box fb-ok en hidden" style="margin-top:6px; font-size:0.82rem;">
+                            ${s.sample}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSceneSample(num) {
+            document.getElementById(`sceneSample-${num}`).classList.toggle('hidden');
+        }
+
+        function renderQuiz3() {
+            const container = document.getElementById('quiz3Container');
+            container.innerHTML = quiz3Data.map(item => `
+                <div class="q-item" id="q3-box-${item.pic}">
+                    <span class="badge badge-amber">ภาพที่ ${item.pic}</span>
+                    <div class="en" style="margin-top:8px; font-size:1rem;">
+                        ${item.parts[0]}
+                        <input type="text" class="blank-input" id="q3-in-${item.pic}-0" placeholder="คำตอบที่ 1" autocomplete="off">
+                        ${item.parts[1]}
+                        <input type="text" class="blank-input" id="q3-in-${item.pic}-1" placeholder="คำตอบที่ 2" autocomplete="off">
+                        ${item.parts[2]}
+                    </div>
+                    <div id="q3-fb-${item.pic}" class="feedback-box hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkQuiz3() {
+            let score = 0;
+            quiz3Data.forEach(item => {
+                const in0 = document.getElementById(`q3-in-${item.pic}-0`);
+                const in1 = document.getElementById(`q3-in-${item.pic}-1`);
+                const box = document.getElementById(`q3-box-${item.pic}`);
+                const fb = document.getElementById(`q3-fb-${item.pic}`);
+
+                const ok0 = item.answers[0].includes(cleanStr(in0.value));
+                const ok1 = item.answers[1].includes(cleanStr(in1.value));
+                if (ok0) score++;
+                if (ok1) score++;
+
+                [in0, in1].forEach((el, i) => {
+                    el.classList.remove('input-ok', 'input-err');
+                    el.classList.add((i === 0 ? ok0 : ok1) ? 'input-ok' : 'input-err');
+                });
+
+                box.classList.remove('correct', 'wrong');
+                fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+
+                if (ok0 && ok1) {
+                    box.classList.add('correct');
+                    fb.classList.add('fb-ok');
+                    fb.innerHTML = `✅ <strong>ถูกต้อง!</strong> — ${item.explanation}`;
+                } else {
+                    box.classList.add('wrong');
+                    fb.classList.add('fb-err');
+                    fb.innerHTML = `❌ <strong>เฉลย:</strong> ช่องที่ 1 = <strong class="en">${item.answers[0][0]}</strong> | ช่องที่ 2 = <strong class="en">${item.answers[1][0]}</strong><br>💡 ${item.explanation}`;
+                }
+            });
+            document.getElementById('scoreVal-3').textContent = score;
+            document.getElementById('scorePill-3').classList.remove('hidden');
+        }
+
+        function revealQuiz3() {
+            quiz3Data.forEach(item => {
+                document.getElementById(`q3-in-${item.pic}-0`).value = item.answers[0][0];
+                document.getElementById(`q3-in-${item.pic}-1`).value = item.answers[1][0];
+            });
+            checkQuiz3();
+        }
+
+        function resetQuiz3() {
+            document.getElementById('scorePill-3').classList.add('hidden');
+            renderQuiz3();
+        }
+
+        function renderWhQA() {
+            const container = document.getElementById('whQAContainer');
+            container.innerHTML = whQAData.map((item, idx) => `
+                <div class="sub-box">
+                    <div style="font-weight:800; margin-bottom:8px;" class="txt-amber">${item.title}</div>
+                    ${!item.isExample ? `
+                        <input type="text" class="blank-input no-print" style="width:100%; margin:0 0 8px 0;" placeholder="ลองฝึกพิมพ์คำถาม/คำตอบของตัวเองที่นี่...">
+                    ` : ''}
+                    <div id="whAns-${idx}" class="${item.isExample ? '' : 'hidden'} en" style="font-size:0.88rem; background:var(--bg-card); padding:10px; border-radius:10px; border:1px solid var(--border-color);">
+                        <p><strong class="txt-cyan">Q1:</strong> ${item.q1}</p>
+                        <p><strong class="txt-emerald">A1:</strong> ${item.a1}</p>
+                        <hr style="border:none; border-top:1px solid var(--border-color); margin:6px 0;">
+                        <p><strong class="txt-amber">Q2:</strong> ${item.q2}</p>
+                        <p><strong class="txt-emerald">A2:</strong> ${item.a2}</p>
+                    </div>
+                    ${!item.isExample ? `
+                        <button type="button" class="btn btn-outline no-print" style="width:100%; margin-top:8px; padding:7px;" onclick="toggleWhAns(${idx})">
+                            👁️ คลิกดูแนวคำถาม-ตอบ (Show Sample Q&A)
+                        </button>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function toggleWhAns(idx) {
+            document.getElementById(`whAns-${idx}`).classList.toggle('hidden');
+        }
+
+        /* -------------------------------------------------------------------------
+           6. QUIZ 5: BANANA GRAMMAR TEST (6 ITEMS)
+           ------------------------------------------------------------------------- */
+        function renderBananaQuiz() {
+            const container = document.getElementById('bananaQuizContainer');
+            container.innerHTML = bananaQuizData.map(item => `
+                <div class="q-item" id="bq-box-${item.id}">
+                    <div style="font-weight:800; margin-bottom:8px;" class="txt-amber">🍌 ข้อที่ ${item.id}</div>
+                    ${item.svg}
+                    <div class="en" style="margin-top:10px; font-size:0.95rem;">
+                        ${item.parts[0]}
+                        <input type="text" class="blank-input" id="bq-in-${item.id}-0" placeholder="ช่องที่ 1" autocomplete="off">
+                        ${item.parts[1]}
+                        <input type="text" class="blank-input" id="bq-in-${item.id}-1" placeholder="ช่องที่ 2" autocomplete="off">
+                        ${item.parts[2]}
+                    </div>
+                    <div id="bq-fb-${item.id}" class="feedback-box hidden"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkBananaQuiz() {
+            let score = 0;
+            bananaQuizData.forEach(item => {
+                const in0 = document.getElementById(`bq-in-${item.id}-0`);
+                const in1 = document.getElementById(`bq-in-${item.id}-1`);
+                const box = document.getElementById(`bq-box-${item.id}`);
+                const fb = document.getElementById(`bq-fb-${item.id}`);
+
+                const ok0 = cleanStr(in0.value) === item.answers[0];
+                const ok1 = cleanStr(in1.value) === item.answers[1];
+                if (ok0) score++;
+                if (ok1) score++;
+
+                [in0, in1].forEach((el, i) => {
+                    el.classList.remove('input-ok', 'input-err');
+                    el.classList.add((i === 0 ? ok0 : ok1) ? 'input-ok' : 'input-err');
+                });
+
+                box.classList.remove('correct', 'wrong');
+                fb.classList.remove('hidden', 'fb-ok', 'fb-err');
+
+                if (ok0 && ok1) {
+                    box.classList.add('correct');
+                    fb.classList.add('fb-ok');
+                    fb.innerHTML = `✅ <strong>ถูกต้อง!</strong> — ${item.explanation}`;
+                } else {
+                    box.classList.add('wrong');
+                    fb.classList.add('fb-err');
+                    fb.innerHTML = `❌ <strong>เฉลย:</strong> ช่องที่ 1 = <strong class="en">${item.answers[0]}</strong> | ช่องที่ 2 = <strong class="en">${item.answers[1]}</strong><br>💡 ${item.explanation}`;
+                }
+            });
+            document.getElementById('scoreVal-5').textContent = score;
+            document.getElementById('scorePill-5').classList.remove('hidden');
+        }
+
+        function revealBananaQuiz() {
+            bananaQuizData.forEach(item => {
+                document.getElementById(`bq-in-${item.id}-0`).value = item.answers[0];
+                document.getElementById(`bq-in-${item.id}-1`).value = item.answers[1];
+            });
+            checkBananaQuiz();
+        }
+
+        function resetBananaQuiz() {
+            document.getElementById('scorePill-5').classList.add('hidden');
+            renderBananaQuiz();
+        }
+
+        /* -------------------------------------------------------------------------
+           7. INITIALIZE ALL COMPONENTS ON LOAD
+           ------------------------------------------------------------------------- */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuiz1();
+            renderQuiz2();
+            renderVisualScenes();
+            renderQuiz3();
+            renderWhQA();
+            renderBananaQuiz();
+        });
+    </script>
+</body>
+</html>

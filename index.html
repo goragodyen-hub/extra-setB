@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extra English III (Set B) — Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===================================================================
+       Ink-Inventory Theme — Warm Pastel 3D Claymorphism + Sage Sidebar
+       =================================================================== */
+    :root {
+      --bg-canvas: #FAF3E8;
+      --bg-canvas-alt: #F7EFE2;
+      --sidebar-bg: #D6E2DB;
+      --surface-cream: #FFF9F0;
+      --surface-promo: #FAD7B8;
+      --surface-sage: #D8E6DF;
+
+      --kpi-mint: #D9EDE2;
+      --kpi-coral: #FCDAD1;
+      --kpi-butter: #FDECC8;
+      --kpi-ice: #DCEAF4;
+
+      --primary-color: #EE8A62;
+      --primary-hover: #E0754B;
+      --secondary-color: #6F9E8B;
+      --secondary-hover: #5C8B78;
+      --warning-color: #F5C26B;
+
+      --text-color: #2B2724;
+      --text-light: #7A726B;
+      --input-border: #E8DEC8;
+
+      --clay-shadow: 0 12px 28px rgba(43, 39, 36, 0.06), 0 4px 10px rgba(43, 39, 36, 0.04), inset 2px 2px 6px rgba(255, 255, 255, 0.75);
+      --clay-shadow-sm: 0 6px 16px rgba(43, 39, 36, 0.06), inset 1.5px 1.5px 4px rgba(255, 255, 255, 0.75);
+      --clay-shadow-btn: 0 8px 18px rgba(238, 138, 98, 0.30), inset 1px 2px 4px rgba(255, 255, 255, 0.45);
+      --clay-shadow-sage: 0 8px 18px rgba(111, 158, 139, 0.28), inset 1px 2px 4px rgba(255, 255, 255, 0.4);
+      --border-radius: 24px;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #1B1917;
+      --bg-canvas-alt: #221F1D;
+      --sidebar-bg: #262E2A;
+      --surface-cream: #292522;
+      --surface-promo: #3D2E24;
+      --surface-sage: #26312B;
+
+      --kpi-mint: #24382F;
+      --kpi-coral: #3F2925;
+      --kpi-butter: #3C3220;
+      --kpi-ice: #24333F;
+
+      --text-color: #F7F1E8;
+      --text-light: #B2A89F;
+      --input-border: #3E3833;
+
+      --clay-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 1px 1px 4px rgba(255, 255, 255, 0.06);
+      --clay-shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.28), inset 1px 1px 3px rgba(255, 255, 255, 0.05);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Prompt', 'Outfit', sans-serif;
+      background: linear-gradient(145deg, var(--bg-canvas) 0%, var(--bg-canvas-alt) 100%);
+      color: var(--text-color);
+      min-height: 100vh;
+      transition: background 0.28s, color 0.28s;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+      gap: 24px;
+    }
+
+    /* Sage Clay Sidebar */
+    .sidebar {
+      width: 268px;
+      background: var(--sidebar-bg);
+      border-radius: 28px;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 20px;
+      height: calc(100vh - 40px);
+      box-shadow: var(--clay-shadow);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .sidebar {
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 8px;
+      margin-bottom: 24px;
+    }
+
+    .logo-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #F6A07B, var(--primary-color));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: var(--clay-shadow-btn);
+      flex-shrink: 0;
+    }
+
+    .logo-greeting {
+      display: block;
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .logo h2 {
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      font-size: 14.5px;
+      transition: all 0.22s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 249, 240, 0.55);
+      color: var(--text-color);
+      transform: translateX(3px);
+    }
+
+    [data-theme="dark"] .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-links a.active {
+      background: var(--surface-cream);
+      color: var(--text-color);
+      font-weight: 600;
+      box-shadow: var(--clay-shadow-sm);
+    }
+
+    .sidebar-promo-card {
+      background: var(--surface-promo);
+      border-radius: 22px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: var(--clay-shadow-sm);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      margin-top: 20px;
+    }
+
+    [data-theme="dark"] .sidebar-promo-card {
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .promo-icon-3d {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #FFD68A, var(--warning-color));
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      margin: 0 auto 12px;
+      box-shadow: 0 6px 14px rgba(245, 194, 107, 0.35), inset 1px 2px 4px rgba(255, 255, 255, 0.5);
+    }
+
+    .sidebar-promo-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-promo-card p {
+      font-size: 12.5px;
+      color: var(--text-light);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .btn-coral {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: linear-gradient(145deg, #F6A07B, var(--primary-color));
+      color: #fff;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      box-shadow: var(--clay-shadow-btn);
+      transition: transform 0.2s;
+    }
+
+    .btn-coral:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .header-title-group h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .header-subtitle {
+      font-size: 13.5px;
+      color: var(--text-light);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-cream);
+      color: var(--text-color);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 9999px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--clay-shadow-sm);
+      transition: transform 0.2s;
+    }
+
+    [data-theme="dark"] .theme-btn {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Pastel KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: var(--clay-shadow-sm);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    [data-theme="dark"] .kpi-card {
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .kpi-mint { background: var(--kpi-mint); }
+    .kpi-coral { background: var(--kpi-coral); }
+    .kpi-butter { background: var(--kpi-butter); }
+    .kpi-ice { background: var(--kpi-ice); }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    /* Subject Section Header */
+    .section-block {
+      margin-bottom: 26px;
+    }
+
+    .section-block.is-hidden {
+      display: none;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      background: var(--surface-sage);
+      border-left: 6px solid var(--secondary-color);
+      border-radius: 18px;
+      box-shadow: var(--clay-shadow-sm);
+    }
+
+    .section-head.coral-head {
+      background: var(--surface-promo);
+      border-left-color: var(--primary-color);
+    }
+
+    .section-head h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .section-head p {
+      font-size: 12.5px;
+      color: var(--text-light);
+    }
+
+    .section-count {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--surface-cream);
+      color: var(--text-color);
+      box-shadow: var(--clay-shadow-sm);
+    }
+
+    /* Study Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .study-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface-cream);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      box-shadow: var(--clay-shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    [data-theme="dark"] .study-card {
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .study-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .pill-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      color: var(--text-color);
+    }
+
+    .pill-tag.mint { background: var(--kpi-mint); }
+    .pill-tag.coral { background: var(--kpi-coral); }
+    .pill-tag.butter { background: var(--kpi-butter); }
+    .pill-tag.ice { background: var(--kpi-ice); }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      background: var(--bg-canvas);
+      box-shadow: var(--clay-shadow-sm);
+    }
+
+    .study-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .study-card .subtitle {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-color);
+      opacity: 0.85;
+      margin-bottom: 10px;
+    }
+
+    .study-card .desc {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #fff;
+    }
+
+    .card-cta.sage {
+      background: linear-gradient(145deg, #86B6A3, var(--secondary-color));
+      box-shadow: var(--clay-shadow-sage);
+    }
+
+    .card-cta.coral {
+      background: linear-gradient(145deg, #F6A07B, var(--primary-color));
+      box-shadow: var(--clay-shadow-btn);
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 860px) {
+      .app-container {
+        flex-direction: column;
+        padding: 14px;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+      }
+      .sidebar-promo-card {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <nav class="sidebar">
+      <div>
+        <div class="logo">
+          <div class="logo-avatar">📘</div>
+          <div>
+            <span class="logo-greeting">EN22201 • Set B</span>
+            <h2>Extra English</h2>
+          </div>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#" class="active" data-filter="all">🏠 ทั้งหมด (2 หมวด)</a></li>
+          <li><a href="#" data-filter="extra">📝 1. Extra English (Set B)</a></li>
+          <li><a href="#" data-filter="main">📚 2. Main English</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-promo-card">
+        <div class="promo-icon-3d">✨</div>
+        <h4>พร้อมสอบกลางภาค!</h4>
+        <p>อ่าน Cheat Sheet ทบทวนหลักการก่อน แล้วค่อยลุยทำข้อสอบ 60 ข้อ</p>
+        <a href="Extra%20Midterm%20Set%20B.html" class="btn-coral">เริ่มทำข้อสอบเลย →</a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header class="top-header">
+        <div class="header-title-group">
+          <h1>Extra English III — Set B</h1>
+          <p class="header-subtitle">ชุดฝึกทักษะภาษาอังกฤษเพิ่มเติม (EN22201) • แยกโฟลเดอร์อิสระ</p>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle">🌙 โหมดมืด</button>
+      </header>
+
+      <section class="kpi-grid">
+        <div class="kpi-card kpi-mint">
+          <div class="kpi-label">ชุดข้อสอบ</div>
+          <div class="kpi-value">Set B</div>
+        </div>
+        <div class="kpi-card kpi-coral">
+          <div class="kpi-label">หมวดวิชา</div>
+          <div class="kpi-value">2 หมวด</div>
+        </div>
+        <div class="kpi-card kpi-butter">
+          <div class="kpi-label">เนื้อหาและข้อสอบ</div>
+          <div class="kpi-value">4 รายการ</div>
+        </div>
+        <div class="kpi-card kpi-ice">
+          <div class="kpi-label">ข้อสอบ Extra</div>
+          <div class="kpi-value">60 ข้อ</div>
+        </div>
+      </section>
+
+      <!-- 1. Extra English (Set B) -->
+      <section class="section-block" data-subject="extra">
+        <div class="section-head coral-head">
+          <div>
+            <h2>1. Extra English (Set B)</h2>
+            <p>วิชาทักษะภาษาอังกฤษเพิ่มเติม (EN22201)</p>
+          </div>
+          <span class="section-count">2 รายการ</span>
+        </div>
+
+        <div class="cards-grid">
+          <a class="study-card" href="lesson1.html">
+            <div>
+              <div class="card-top">
+                <span class="pill-tag mint">EN22201 • Cheat Sheet</span>
+                <div class="card-icon">📖</div>
+              </div>
+              <h3>Ultimate Cheat Sheet (Set B)</h3>
+              <p class="subtitle">ใบสรุปเนื้อหาฉบับพกพา พร้อมตัวอย่างใหม่ทั้งหมด</p>
+              <p class="desc">สรุป Reading Analysis, Sentence Types (SP/CP/CX/X), การใช้ so / because / therefore, กฎ Title Case และ Proofreading Checklist</p>
+            </div>
+            <div class="card-cta sage">เปิดอ่านใบสรุปเนื้อหา →</div>
+          </a>
+
+          <a class="study-card" href="Extra%20Midterm%20Set%20B.html">
+            <div>
+              <div class="card-top">
+                <span class="pill-tag coral">EN22201 • 60 Items</span>
+                <div class="card-icon">📝</div>
+              </div>
+              <h3>Full Practice Test (Set B)</h3>
+              <p class="subtitle">ข้อสอบฝึกหัด 60 ข้อ พร้อมตรวจคะแนนและเฉลยละเอียด</p>
+              <p class="desc">Context Clues, Reading 2 บทความใหม่, Fill-in &amp; Sequence, Sentence Types, So/Because/Therefore และ Title Case &amp; Proofreading</p>
+            </div>
+            <div class="card-cta coral">เข้าทำข้อสอบ 60 ข้อ →</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. Main English -->
+      <section class="section-block" data-subject="main">
+        <div class="section-head">
+          <div>
+            <h2>2. Main English</h2>
+            <p>วิชาภาษาอังกฤษพื้นฐาน ม.2 (Grammar &amp; Vocabulary)</p>
+          </div>
+          <span class="section-count">2 บทเรียน</span>
+        </div>
+
+        <div class="cards-grid">
+          <a class="study-card" href="past%20simple%202.html">
+            <div>
+              <div class="card-top">
+                <span class="pill-tag ice">Grammar • Lesson 1</span>
+                <div class="card-icon">⏳</div>
+              </div>
+              <h3>Past Simple vs. Past Continuous</h3>
+              <p class="subtitle">ติวเข้ม Past Simple vs. Past Continuous (ฉบับสมบูรณ์ ม.2)</p>
+              <p class="desc">เปรียบเทียบการใช้ Past Simple และ Past Continuous, When / While พร้อมตัวอย่างและแบบฝึกหัด</p>
+            </div>
+            <div class="card-cta sage">เข้าสู่บทเรียน Past Simple 2 →</div>
+          </a>
+
+          <a class="study-card" href="play%2Cgo%2Cdo2.html">
+            <div>
+              <div class="card-top">
+                <span class="pill-tag butter">Vocabulary • Lesson 2</span>
+                <div class="card-icon">🏅</div>
+              </div>
+              <h3>Play vs. Go vs. Do</h3>
+              <p class="subtitle">คู่มือติวและแบบฝึกหัดภาษาอังกฤษ ม.2</p>
+              <p class="desc">3-Step Decision Tree แยกแยะ Play / Go / Do พร้อมแบบฝึกเลือกตอบ 12 ข้อ เติมคำผัน Tense 10 ข้อ และเกมจัดหมวดหมู่ 15 คำ</p>
+            </div>
+            <div class="card-cta coral">เข้าสู่บทเรียน Play, Go, Do →</div>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        EN22201 Extra English III (Set B) • Warm Pastel Claymorphism Theme
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById('themeToggle');
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+    }
+    const saved = localStorage.getItem('extra-setb-theme') || 'light';
+    applyTheme(saved);
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('extra-setb-theme', next);
+      applyTheme(next);
+    });
+
+    const navFilters = document.querySelectorAll('.nav-links a[data-filter]');
+    const sectionBlocks = document.querySelectorAll('.section-block');
+    navFilters.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const filter = link.getAttribute('data-filter');
+        navFilters.forEach((l) => l.classList.remove('active'));
+        link.classList.add('active');
+        sectionBlocks.forEach((sec) => {
+          const match = filter === 'all' || sec.getAttribute('data-subject') === filter;
+          sec.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
