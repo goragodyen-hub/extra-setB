@@ -520,6 +520,59 @@
       box-shadow: var(--clay-shadow-btn);
     }
 
+    /* PDF Download Section */
+    .pdf-section {
+      background: var(--surface-cream);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: var(--border-radius);
+      padding: 22px 24px;
+      margin-top: 6px;
+      box-shadow: var(--clay-shadow);
+    }
+
+    [data-theme="dark"] .pdf-section {
+      border-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .pdf-section h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pdf-section p {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .pdf-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-color);
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--input-border);
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .pdf-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-color);
+      color: var(--primary-hover);
+    }
+
     footer {
       margin-top: auto;
       padding-top: 28px;
@@ -678,6 +731,17 @@
             </div>
             <div class="card-cta coral">เข้าสู่บทเรียน Play, Go, Do →</div>
           </a>
+        </div>
+      </section>
+
+      <section class="pdf-section">
+        <h3>📄 ดาวน์โหลดเอกสาร PDF (พร้อมพิมพ์ A4)</h3>
+        <p>รวมทั้งแบบเรียนและแบบทดสอบ Set B ในรูปแบบไฟล์ PDF สำหรับพิมพ์ลงกระดาษหรือเปิดจดใน iPad</p>
+        <div class="pdf-grid">
+          <a class="pdf-link" href="./pdf/Extra-English-Cheat-Sheet-SetB.pdf" target="_blank">📄 Extra English — Cheat Sheet (Set B)</a>
+          <a class="pdf-link" href="./pdf/Extra-English-Test-60-Items-SetB.pdf" target="_blank">📝 Extra English — ข้อสอบ 60 ข้อ (Set B)</a>
+          <a class="pdf-link" href="./pdf/Past-Simple-vs-Past-Continuous.pdf" target="_blank">📄 Past Simple vs. Past Continuous</a>
+          <a class="pdf-link" href="./pdf/Play-Go-Do-Guide-and-Test.pdf" target="_blank">📄 Play vs. Go vs. Do (คู่มือ + แบบฝึกหัด)</a>
         </div>
       </section>
 
